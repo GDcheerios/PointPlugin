@@ -1,5 +1,5 @@
 ﻿name: PointPlugin
-version: 2026.725.0
+version: 2026.725.1
 main: org.pointsPlugin.PointPlugin
 api-version: '26.2'
 author: GDcheerios
@@ -8,3 +8,6 @@ commands:
   refresh:
     description: manually refresh all players
     usage: /refresh
+  glow:
+    description: toggle your player glow effect
+    usage: /glow [on|off|toggle]

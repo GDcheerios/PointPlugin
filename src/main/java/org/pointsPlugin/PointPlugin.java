@@ -40,6 +40,12 @@ public class PointPlugin extends JavaPlugin {
                 getLogger().severe("Command '/refresh' not found in plugin.yml!");
             }
 
+            if (getCommand("glow") != null) {
+                getCommand("glow").setExecutor(new GlowCommand(playerListener));
+            } else {
+                getLogger().severe("Command '/glow' not found in plugin.yml!");
+            }
+
             // Confirm successful plugin enablement
             getLogger().info("PointPlugin has been enabled!");
         } catch (Exception e) {

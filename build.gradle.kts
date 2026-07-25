@@ -3,7 +3,7 @@ plugins {
 }
 
 group = "org.pointsPlugin"
-version = "2026.725.0"
+version = "2026.725.1"
 
 repositories {
     mavenCentral()

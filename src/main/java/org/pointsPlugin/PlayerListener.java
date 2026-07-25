@@ -7,12 +7,15 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.*;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.potion.PotionEffect;
-import org.bukkit.potion.PotionEffectType;
+
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
 
 public class PlayerListener implements Listener {
     private final PointPlugin plugin;
     private final PointScoreboard scoreboard;
+    private final Set<UUID> glowingPlayers = new HashSet<>();
 
     public PlayerListener(PointPlugin plugin, PointScoreboard scoreboard) {
         this.plugin = plugin;
@@ -35,15 +38,8 @@ public class PlayerListener implements Listener {
     }
 
 
-    private void highlightPlayer(Player player) {
-        Bukkit.getScheduler().runTask(plugin, () -> {
-            player.addPotionEffect(new PotionEffect(PotionEffectType.GLOWING, 100, 1));
-        });
-    }
-
     public void PublishPlayerData(Player player) {
         PlayerData playerData = getPlayerData(player);
-        highlightPlayer(player);
         plugin.UpdatePlayerStats(playerData);
         scoreboard.setPoint(player, (int) playerData.points);
     }
@@ -56,7 +52,22 @@ public class PlayerListener implements Listener {
 
     public void DisconnectPlayer(Player player) {
         plugin.RemovePlayerStats(player.getName());
-        scoreboard.setPoint(player, 0);
+        scoreboard.removePlayer(player);
+        glowingPlayers.remove(player.getUniqueId());
+    }
+
+    public boolean setGlowing(Player player, boolean glowing) {
+        if (glowing) {
+            glowingPlayers.add(player.getUniqueId());
+        } else {
+            glowingPlayers.remove(player.getUniqueId());
+        }
+        player.setGlowing(glowing);
+        return glowing;
+    }
+
+    public boolean toggleGlowing(Player player) {
+        return setGlowing(player, !glowingPlayers.contains(player.getUniqueId()));
     }
 
     private double calculateArmorPoints(Player player) {
