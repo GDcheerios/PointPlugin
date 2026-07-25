@@ -7,17 +7,15 @@ version = "1.0-SNAPSHOT"
 
 repositories {
     mavenCentral()
-    maven("https://hub.spigotmc.org/nexus/content/repositories/snapshots/") // Spigot API
-    maven("https://papermc.io/repo/repository/maven-public/") // Paper
+    maven("https://repo.papermc.io/repository/maven-public/")
 }
 
 java {
     toolchain {
-        languageVersion.set(JavaLanguageVersion.of(21))
+        languageVersion.set(JavaLanguageVersion.of(25))
     }
 }
 
 dependencies {
-    implementation("org.spigotmc:spigot-api:1.21.4-R0.1-SNAPSHOT")
-    implementation("org.java-websocket:Java-WebSocket:1.5.3")
+    compileOnly("io.papermc.paper:paper-api:26.2.build.65-beta")
 }
