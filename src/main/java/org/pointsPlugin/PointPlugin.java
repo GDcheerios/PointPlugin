@@ -16,6 +16,7 @@ import java.util.UUID;
 
 public class PointPlugin extends JavaPlugin {
 
+    private static final int DEFAULT_WEBVIEW_PORT = 25567;
     private final List<PlayerData> playerStats = new ArrayList<>();
     private HttpServer server;
     private PlayerListener playerListener;
@@ -94,13 +95,18 @@ public class PointPlugin extends JavaPlugin {
 
     private void startHttpServer() {
         try {
-            server = HttpServer.create(new InetSocketAddress(25567), 0);
+            int port = getConfig().getInt("webview.port", DEFAULT_WEBVIEW_PORT);
+            if (port < 1 || port > 65535) {
+                throw new IllegalArgumentException("webview.port must be between 1 and 65535");
+            }
+
+            server = HttpServer.create(new InetSocketAddress(port), 0);
             server.createContext("/", new PlayerHandler());
             server.createContext("/stats", new StatsHandler());
             server.setExecutor(null); // Creates a default executor
             server.start();
 
-            getLogger().info("HTTP server started on http://127.0.0.1:25567");
+            getLogger().info("HTTP server started on http://127.0.0.1:" + port);
         } catch (IOException e) {
             getLogger().severe("Failed to start HTTP server.");
             e.printStackTrace();

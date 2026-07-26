@@ -1,2 +1,7 @@
+
+webview:
+  # The port used for webview
+  port: 25567
+
   # Whether player coordinates are shown in the webview.
   show-coordinates: true
