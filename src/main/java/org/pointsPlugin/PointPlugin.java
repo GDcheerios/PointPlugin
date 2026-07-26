@@ -121,8 +121,8 @@ public class PointPlugin extends JavaPlugin {
     }
 
     // Handler for serving the HTML page
-    private static class PlayerHandler implements HttpHandler {
-        private static String generateHtmlPage() {
+    private class PlayerHandler implements HttpHandler {
+        private String generateHtmlPage() {
             return """
                     <!DOCTYPE html>
 <html>
@@ -173,6 +173,7 @@ public class PointPlugin extends JavaPlugin {
         <div id="updates"></div>
     </div>
     <script>
+        const showCoordinates = __SHOW_COORDINATES__;
         const updatesContainer = document.getElementById('updates');
 
         // Poll server for player statistics and update the UI
@@ -262,7 +263,7 @@ public class PointPlugin extends JavaPlugin {
     </script>
 </body>
 </html>
-                    """;
+                    """.replace("__SHOW_COORDINATES__", Boolean.toString(showCoordinates));
         }
 
         private static void sendResponse(HttpExchange exchange, int statusCode, String contentType, byte[] response) throws IOException {
