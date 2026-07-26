@@ -20,11 +20,13 @@ public class PointPlugin extends JavaPlugin {
     private final List<PlayerData> playerStats = new ArrayList<>();
     private HttpServer server;
     private PlayerListener playerListener;
+    private boolean showCoordinates;
 
     @Override
     public void onEnable() {
         try {
             saveDefaultConfig();
+            showCoordinates = getConfig().getBoolean("webview.show-coordinates", true);
 
             // Register Bukkit event listener
             this.playerListener = new PlayerListener(this, new PointScoreboard());
@@ -217,7 +219,7 @@ public class PointPlugin extends JavaPlugin {
                             <p>Armor: ${player.armor}</p>
                             <p>Connected: ${player.isConnected}</p>
                             ${
-                                player.location
+                                showCoordinates && player.location
                                     ? `<p>Location: X=${player.location.x}, Y=${player.location.y}, Z=${player.location.z}</p>`
                                     : ''
                             }
